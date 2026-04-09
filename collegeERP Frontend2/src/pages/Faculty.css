@@ -1,0 +1,140 @@
+.facultyPage {
+
+min-height: 100vh;
+padding: 40px;
+
+/* background image */
+
+background-image:url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+}
+
+/* Title */
+
+.facultyPage h2{
+color:white;
+font-size:32px;
+margin-bottom:25px;
+}
+
+/* Form box */
+
+.formBox{
+
+background: rgba(255,255,255,0.95);
+
+padding:20px;
+
+border-radius:12px;
+
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+
+margin-bottom:30px;
+
+}
+
+/* Inputs */
+
+.formBox input,
+.formBox select{
+
+padding:10px;
+
+border-radius:6px;
+
+border:1px solid #ccc;
+
+min-width:170px;
+
+}
+
+/* Button */
+
+.formBox button{
+
+background:#2563eb;
+color:white;
+
+border:none;
+
+padding:10px 18px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+.formBox button:hover{
+
+background:#1e40af;
+
+}
+
+/* Table */
+
+.tableBox{
+
+background:rgba(255,255,255,0.95);
+
+padding:20px;
+
+border-radius:12px;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+th{
+
+background:#2563eb;
+color:white;
+padding:12px;
+
+}
+
+td{
+
+padding:12px;
+border-bottom:1px solid #ddd;
+
+}
+
+.editBtn{
+
+background:green;
+color:white;
+
+border:none;
+
+padding:6px 12px;
+
+border-radius:6px;
+
+margin-right:5px;
+
+}
+
+.deleteBtn{
+
+background:red;
+color:white;
+
+border:none;
+
+padding:6px 12px;
+
+border-radius:6px;
+
+}

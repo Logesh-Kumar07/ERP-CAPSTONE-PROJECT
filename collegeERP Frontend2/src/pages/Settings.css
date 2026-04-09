@@ -1,0 +1,77 @@
+.settingsPage{
+padding:30px;
+}
+
+.settingsCard{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.settingsCard h3{
+margin-bottom:10px;
+}
+
+.settingsCard input{
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.settingsCard button{
+padding:10px;
+border:none;
+border-radius:6px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+}
+
+.settingsCard button:hover{
+background:#2563eb;
+}
+
+.themeToggle{
+display:flex;
+gap:10px;
+}
+
+.themeToggle button{
+flex:1;
+background:#e5e7eb;
+color:black;
+}
+
+.themeToggle button.active{
+background:#3b82f6;
+color:white;
+}
+
+.toggleRow{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.dangerBtn{
+background:#ef4444;
+}
+
+.dangerBtn:hover{
+background:#dc2626;
+}
+
+body.dark{
+background:#111827;
+color:white;
+}
+
+body.dark .settingsCard{
+background:#1f2937;
+color:white;
+}

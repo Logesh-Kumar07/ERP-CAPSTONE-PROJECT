@@ -1,0 +1,43 @@
+.myClassesPage {
+  padding: 40px;
+  min-height: 100vh;
+
+  background-image: url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+  background-size: cover;
+  background-position: center;
+}
+
+.myClassesPage h2 {
+  font-size: 34px;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+.deptSelect select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  margin-bottom: 30px;
+}
+
+.yearBox {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.yearBox h3 {
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.studentCard {
+  background: #f1f5f9;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  font-weight: 500;
+}
