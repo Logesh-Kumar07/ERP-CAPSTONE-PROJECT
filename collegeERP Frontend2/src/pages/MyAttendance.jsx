@@ -4,31 +4,37 @@ const MyAttendance = () => {
 
 const workingDays = 100;
 
-const [student,setStudent] = useState(null);
+const [present,setPresent] = useState(0);
 
 useEffect(()=>{
 
 const user =
 JSON.parse(localStorage.getItem("user"));
 
-const students =
-JSON.parse(localStorage.getItem("students")) || [];
+/* get attendance */
 
-const currentStudent =
-students.find(s => s.name === user?.name);
+let attendance =
+JSON.parse(localStorage.getItem("attendance")) || [];
 
-setStudent(currentStudent);
+/* fix error if object */
+
+if(!Array.isArray(attendance)){
+attendance = Object.values(attendance);
+}
+
+/* count present */
+
+const myPresent =
+attendance.filter(
+a => a.studentId === user?.id && a.status === "Present"
+).length;
+
+setPresent(myPresent);
 
 },[]);
 
 
-if(!student){
-return <h2>No Data</h2>;
-}
-
-/* safe values */
-
-const present = student.presentDays || 0;
+/* calculations */
 
 const absent = workingDays - present;
 

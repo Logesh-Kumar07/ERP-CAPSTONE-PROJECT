@@ -163,9 +163,6 @@ function Settings() {
 
       <h2>System Settings</h2>
 
-
-      {/* THEME */}
-
       <div className="settingsCard">
 
         <h3>Theme Settings</h3>
@@ -189,10 +186,6 @@ function Settings() {
         </div>
 
       </div>
-
-
-
-      {/* COLLEGE INFO */}
 
       <div className="settingsCard">
 
@@ -236,10 +229,6 @@ function Settings() {
 
       </div>
 
-
-
-      {/* ACADEMIC YEAR */}
-
       <div className="settingsCard">
 
         <h3>Academic Year</h3>
@@ -254,10 +243,6 @@ function Settings() {
         </button>
 
       </div>
-
-
-
-      {/* ATTENDANCE RULE */}
 
       <div className="settingsCard">
 
@@ -274,10 +259,6 @@ function Settings() {
         </button>
 
       </div>
-
-
-
-      {/* NOTIFICATIONS */}
 
       <div className="settingsCard">
 
@@ -312,10 +293,6 @@ function Settings() {
 
       </div>
 
-
-
-      {/* BRANDING */}
-
       <div className="settingsCard">
 
         <h3>System Branding</h3>
@@ -326,10 +303,6 @@ function Settings() {
         />
 
       </div>
-
-
-
-      {/* MAINTENANCE */}
 
       <div className="settingsCard">
 

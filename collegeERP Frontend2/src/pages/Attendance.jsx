@@ -8,7 +8,6 @@ const years = ["1st Year","2nd Year","3rd Year"];
 
 const [department,setDepartment] = useState("");
 const [year,setYear] = useState("");
-
 const [students,setStudents] = useState([]);
 const [attendance,setAttendance] = useState({});
 
@@ -22,7 +21,8 @@ setStudents(storedStudents);
 },[]);
 
 
-// filter students
+
+
 const filteredStudents =
 students.filter(
 s => s.department === department &&
@@ -30,18 +30,20 @@ s => s.department === department &&
 );
 
 
-// mark attendance
+
+
 const markAttendance = (id,status)=>{
 
-setAttendance({
-...attendance,
+setAttendance(prev => ({
+...prev,
 [id]:status
-});
+}));
 
 };
 
 
-// counts
+
+
 const presentCount =
 Object.values(attendance).filter(v=>v==="Present").length;
 
@@ -49,15 +51,45 @@ const absentCount =
 Object.values(attendance).filter(v=>v==="Absent").length;
 
 
-// save attendance
+
+
 const handleDone = ()=>{
+
+if(!department || !year){
+alert("Select Department and Year");
+return;
+}
+
+if(Object.keys(attendance).length === 0){
+alert("Mark attendance first");
+return;
+}
+
+const oldAttendance =
+JSON.parse(localStorage.getItem("attendance")) || [];
+
+const today = new Date().toLocaleDateString();
+
+const newRecords = Object.keys(attendance).map((id)=>({
+
+studentId:id,
+status:attendance[id],
+date:today,
+department:department,
+year:year
+
+}));
+
+const updatedAttendance = [...oldAttendance,...newRecords];
 
 localStorage.setItem(
 "attendance",
-JSON.stringify(attendance)
+JSON.stringify(updatedAttendance)
 );
 
 alert("Attendance Saved Successfully");
+
+setAttendance({});
 
 };
 
@@ -65,6 +97,8 @@ alert("Attendance Saved Successfully");
 return(
 
 <div className="attendancePage">
+
+<div className="attendanceContainer">
 
 <h2>Attendance</h2>
 
@@ -165,11 +199,17 @@ Absent
 </div>
 
 
-{/* done button */}
+<button
+type="button"
+className="doneBtn"
+onClick={handleDone}
+>
 
-<button className="doneBtn" onClick={handleDone}>
 Done
+
 </button>
+
+</div>
 
 </div>
 

@@ -8,7 +8,6 @@ import './Layout.css';
 const Layout = () => {
   const { user } = useAuth();
 
-  // If no user is logged in, redirect to login page
   if (!user) {
     return <Navigate to="/" replace />;
   }

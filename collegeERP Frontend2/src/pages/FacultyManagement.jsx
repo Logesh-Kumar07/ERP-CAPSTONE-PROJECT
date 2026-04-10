@@ -25,7 +25,7 @@ email:""
 const [editIndex,setEditIndex] = useState(null);
 
 
-// Load faculty from localStorage
+
 useEffect(()=>{
 
 const savedFaculty =
@@ -36,7 +36,7 @@ setFaculty(savedFaculty);
 },[]);
 
 
-// Handle input change
+
 const handleChange = (e)=>{
 
 const {name,value} = e.target;
@@ -49,7 +49,7 @@ setFormData({
 };
 
 
-// Add or Update Faculty
+
 const addFaculty = ()=>{
 
 if(!formData.id || !formData.name){
@@ -57,7 +57,7 @@ alert("Please fill Faculty ID and Name");
 return;
 }
 
-// Prevent duplicate ID
+
 const duplicate = faculty.find(
 (f)=> f.id === formData.id
 );
@@ -91,7 +91,7 @@ JSON.stringify(updatedFaculty)
 );
 
 
-// Reset form
+
 setFormData({
 id:"",
 name:"",
@@ -103,7 +103,7 @@ email:""
 };
 
 
-// Edit faculty
+
 const editFaculty = (index)=>{
 
 setFormData(faculty[index]);
@@ -112,7 +112,7 @@ setEditIndex(index);
 };
 
 
-// Delete faculty
+
 const deleteFaculty = (index)=>{
 
 if(!window.confirm("Delete this faculty?")) return;

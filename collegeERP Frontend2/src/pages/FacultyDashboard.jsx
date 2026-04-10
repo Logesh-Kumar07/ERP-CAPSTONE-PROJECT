@@ -31,14 +31,14 @@ const [presentStudents,setPresentStudents] = useState(0);
 
 useEffect(()=>{
 
-// load students
+
 const students =
 JSON.parse(localStorage.getItem("students")) || [];
 
 setTotalStudents(students.length);
 
 
-// load attendance
+
 const attendance =
 JSON.parse(localStorage.getItem("attendance")) || {};
 
@@ -56,7 +56,7 @@ totalStudents === 0
 : Math.round((presentStudents / totalStudents) * 100);
 
 
-// BAR GRAPH
+
 
 const barData = {
 labels: ["Unit 1","Unit 2","Unit 3","Unit 4"],
@@ -70,7 +70,7 @@ backgroundColor: "#3b82f6"
 };
 
 
-// PIE CHART
+
 
 const pieData = {
 labels: ["Present","Absent"],

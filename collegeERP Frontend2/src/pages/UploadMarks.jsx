@@ -12,8 +12,6 @@ const [marks,setMarks] = useState({});
 
 const [allStudents,setAllStudents] = useState([]);
 
-
-// Load students from localStorage if prop empty
 useEffect(()=>{
 
 if(students && students.length > 0){
@@ -31,8 +29,6 @@ setAllStudents(storedStudents);
 
 },[students]);
 
-
-// grade calculation
 const getGrade = (mark)=>{
 
 if(mark >= 90) return "A+";
@@ -45,8 +41,6 @@ return "F";
 
 };
 
-
-// filter students
 const filteredStudents =
 allStudents
 .filter(
@@ -65,9 +59,6 @@ const order = {
 return order[a.year] - order[b.year];
 
 });
-
-
-// update marks
 const handleMarkChange = (id,value)=>{
 
 setMarks({
@@ -77,8 +68,6 @@ setMarks({
 
 };
 
-
-// statistics
 const marksArray = Object.values(marks);
 
 const average =
@@ -94,8 +83,6 @@ marksArray.length > 0
 ? Math.max(...marksArray)
 : 0;
 
-
-// save marks
 const saveMarks = ()=>{
 
 localStorage.setItem(
@@ -107,8 +94,6 @@ alert("Marks Saved Successfully");
 
 };
 
-
-// export csv
 const exportCSV = ()=>{
 
 let csv = "ID,Name,Marks,Grade\n";
@@ -141,9 +126,6 @@ return (
 
 <h2>Upload Marks</h2>
 
-
-{/* Filters */}
-
 <div className="filterBox">
 
 <select
@@ -175,9 +157,6 @@ onChange={(e)=>setYear(e.target.value)}
 
 </div>
 
-
-{/* Stats */}
-
 <div className="marksStats">
 
 <div>Average : {average}</div>
@@ -187,9 +166,6 @@ onChange={(e)=>setYear(e.target.value)}
 <div>Total Students : {filteredStudents.length}</div>
 
 </div>
-
-
-{/* Student Table */}
 
 <div className="marksTable">
 
@@ -235,9 +211,6 @@ onChange={(e)=>handleMarkChange(s.id,e.target.value)}
 }
 
 </div>
-
-
-{/* Buttons */}
 
 <div className="marksButtons">
 

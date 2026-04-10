@@ -11,7 +11,6 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <div className="navbar-search">
-        {/* Placeholder for search or breadcrumbs */}
         <span className="welcome-text">Welcome back, {user.name}</span>
       </div>
       

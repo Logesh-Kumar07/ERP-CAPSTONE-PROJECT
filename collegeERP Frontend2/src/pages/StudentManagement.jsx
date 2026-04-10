@@ -29,7 +29,7 @@ const [formData, setFormData] = useState({
 });
 
 
-// Load students from localStorage
+
 useEffect(() => {
 
   const storedStudents = localStorage.getItem("students");
@@ -41,7 +41,7 @@ useEffect(() => {
 }, []);
 
 
-// Input change
+
 const handleChange = (e) => {
 
   const { name, value } = e.target;
@@ -52,9 +52,6 @@ const handleChange = (e) => {
   });
 
 };
-
-
-// Add Student
 const addStudent = () => {
 
   if(
@@ -68,7 +65,6 @@ const addStudent = () => {
     return;
   }
 
-  // Prevent duplicate ID
   const duplicate = students.find(
     (s) => s.id === formData.id
   );
@@ -87,7 +83,7 @@ const addStudent = () => {
     JSON.stringify(updatedStudents)
   );
 
-  // Reset form
+
   setFormData({
     id: "",
     name: "",
@@ -97,9 +93,6 @@ const addStudent = () => {
   });
 
 };
-
-
-// Delete Student
 const deleteStudent = (index) => {
 
   const updatedStudents =
@@ -139,9 +132,6 @@ value={formData.name}
 onChange={handleChange}
 />
 
-
-{/* Department Dropdown */}
-
 <select
 name="department"
 value={formData.department}
@@ -157,10 +147,6 @@ onChange={handleChange}
 ))}
 
 </select>
-
-
-{/* Year Dropdown */}
-
 <select
 name="year"
 value={formData.year}

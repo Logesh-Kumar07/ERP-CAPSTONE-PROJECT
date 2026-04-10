@@ -130,9 +130,6 @@ required
 
 <div className="login-footer">
 
-<p>
-Demo Prototype: Select a role and enter any credentials to login.
-</p>
 
 </div>
 

@@ -7,19 +7,16 @@ function MyClasses() {
   const [department, setDepartment] = useState("");
   const [students, setStudents] = useState([]);
 
-  // Load students from localStorage
+
   useEffect(() => {
     const storedStudents =
       JSON.parse(localStorage.getItem("students")) || [];
     setStudents(storedStudents);
   }, []);
-
-  // Filter students by department
   const filteredStudents = students.filter(
     (s) => s.department === department
   );
 
-  // Group by year
   const firstYear = filteredStudents.filter((s) => s.year === "1st Year");
   const secondYear = filteredStudents.filter((s) => s.year === "2nd Year");
   const thirdYear = filteredStudents.filter((s) => s.year === "3rd Year");
@@ -42,7 +39,6 @@ function MyClasses() {
         </select>
       </div>
 
-      {/* 1st Year */}
       <div className="yearBox">
         <h3>1st Year</h3>
         {firstYear.length === 0 ? (
@@ -56,7 +52,7 @@ function MyClasses() {
         )}
       </div>
 
-      {/* 2nd Year */}
+     
       <div className="yearBox">
         <h3>2nd Year</h3>
         {secondYear.length === 0 ? (
@@ -70,7 +66,7 @@ function MyClasses() {
         )}
       </div>
 
-      {/* 3rd Year */}
+     
       <div className="yearBox">
         <h3>3rd Year</h3>
         {thirdYear.length === 0 ? (

@@ -179,7 +179,7 @@ if (!student) {
 return <h2>No Student Data</h2>;
 }
 
-/* Attendance Calculation */
+
 
 const workingDays = 100;
 
@@ -191,14 +191,14 @@ const attendancePercent = Math.round(
 (presentDays / workingDays) * 100
 );
 
-/* Attendance Chart Data */
+
 
 const attendanceData = [
 { name: "Present", value: presentDays },
 { name: "Absent", value: absentDays }
 ];
 
-/* Marks Data */
+
 
 const marksData = [
 { subject: "CN", marks: 85 },
