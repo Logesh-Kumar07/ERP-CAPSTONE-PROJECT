@@ -2,99 +2,128 @@ import React, { useEffect, useState } from "react";
 
 const MyAttendance = () => {
 
-const workingDays = 100;
+  const [students, setStudents] = useState([]);
+  const [selectedStudent, setSelectedStudent] = useState("");
 
-const [present,setPresent] = useState(0);
+  const [present, setPresent] = useState(0);
+  const [totalDays, setTotalDays] = useState(0);
 
-useEffect(()=>{
+  // 🔹 Load students
+  useEffect(() => {
+    let storedStudents =
+      JSON.parse(localStorage.getItem("students")) || [];
 
-const user =
-JSON.parse(localStorage.getItem("user"));
+    if (!Array.isArray(storedStudents)) {
+      storedStudents = [];
+    }
 
-/* get attendance */
+    setStudents(storedStudents);
+  }, []);
 
-let attendance =
-JSON.parse(localStorage.getItem("attendance")) || [];
+  // 🔹 Calculate attendance
+  const calculateAttendance = (studentId) => {
 
-/* fix error if object */
+    let attendance =
+      JSON.parse(localStorage.getItem("attendance")) || [];
 
-if(!Array.isArray(attendance)){
-attendance = Object.values(attendance);
-}
+    if (!Array.isArray(attendance)) {
+      attendance = Object.values(attendance);
+    }
 
-/* count present */
+    // 🔥 filter this student records
+    const myRecords = attendance.filter(
+      (a) => a.studentId === studentId
+    );
 
-const myPresent =
-attendance.filter(
-a => a.studentId === user?.id && a.status === "Present"
-).length;
+    const presentCount = myRecords.filter(
+      (a) => a.status === "Present"
+    ).length;
 
-setPresent(myPresent);
+    setPresent(presentCount);
+    setTotalDays(myRecords.length);
+  };
 
-},[]);
+  // 🔹 When student changes
+  useEffect(() => {
+    if (selectedStudent) {
+      calculateAttendance(selectedStudent);
+    }
+  }, [selectedStudent]);
 
+  // 🔹 When attendance updates
+  useEffect(() => {
 
-/* calculations */
+    const handleUpdate = () => {
+      if (selectedStudent) {
+        calculateAttendance(selectedStudent);
+      }
+    };
 
-const absent = workingDays - present;
+    window.addEventListener("attendanceUpdated", handleUpdate);
 
-const percent =
-Math.round((present / workingDays) * 100);
+    return () => {
+      window.removeEventListener("attendanceUpdated", handleUpdate);
+    };
 
+  }, [selectedStudent]);
 
-return(
+  const absent = totalDays - present;
 
-<div className="faculty-dashboard">
+  const percent =
+    totalDays > 0
+      ? Math.round((present / totalDays) * 100)
+      : 0;
 
-<h1 className="page-title">My Attendance</h1>
+  return (
 
-<div className="stats-grid">
+    <div className="faculty-dashboard">
 
-<div className="card">
+      <h1 className="page-title">My Attendance</h1>
 
-<h3>Working Days</h3>
+      {/* 🔥 Select Student */}
+      <select
+        value={selectedStudent}
+        onChange={(e) => setSelectedStudent(e.target.value)}
+        style={{ padding: "10px", marginBottom: "20px" }}
+      >
+        <option value="">Select Student</option>
 
-<h1>{workingDays}</h1>
+        {students.map((s) => (
+          <option key={s.id} value={s.id}>
+            {s.name}
+          </option>
+        ))}
+      </select>
 
-</div>
+      {/* 🔹 Stats */}
+      <div className="stats-grid">
 
+        <div className="card">
+          <h3>Total Days</h3>
+          <h1>{totalDays}</h1>
+        </div>
 
-<div className="card">
+        <div className="card">
+          <h3>Days Present</h3>
+          <h1 style={{ color: "green" }}>{present}</h1>
+        </div>
 
-<h3>Days Present</h3>
+        <div className="card">
+          <h3>Days Absent</h3>
+          <h1 style={{ color: "red" }}>{absent}</h1>
+        </div>
 
-<h1 style={{color:"green"}}>{present}</h1>
+      </div>
 
-</div>
+      <div className="card">
+        <h3>Attendance Percentage</h3>
+        <h1 style={{ fontSize: "40px" }}>
+          {percent}%
+        </h1>
+      </div>
 
-
-<div className="card">
-
-<h3>Days Absent</h3>
-
-<h1 style={{color:"red"}}>{absent}</h1>
-
-</div>
-
-</div>
-
-
-<div className="card">
-
-<h3>Attendance Percentage</h3>
-
-<h1 style={{fontSize:"40px"}}>
-
-{percent}%
-
-</h1>
-
-</div>
-
-</div>
-
-);
-
+    </div>
+  );
 };
 
 export default MyAttendance;

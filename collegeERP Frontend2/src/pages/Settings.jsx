@@ -317,11 +317,6 @@ function Settings() {
         </button>
 
       </div>
-
-
-
-      {/* RESET */}
-
       <div className="settingsCard">
 
         <h3>System Reset</h3>
